@@ -1,0 +1,1011 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Encantare - Gestão de Eventos</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="locked">
+    <section id="loginScreen" class="login-screen">
+      <form id="loginForm" class="login-card">
+        <div class="brand login-brand">
+          <img class="brand-logo login-logo" src="assets/logo-encantare.png" alt="Encantare Festas & Eventos" />
+          <div class="brand-copy">
+            <strong>Encantare</strong>
+            <small>Acesso protegido</small>
+          </div>
+        </div>
+        <p class="helper" id="loginHelp">Crie o usuário e senha do administrador para proteger este sistema neste navegador.</p>
+        <label>Usuário<input id="loginUser" autocomplete="username" required /></label>
+        <label>Senha<input id="loginPassword" type="password" autocomplete="current-password" required /></label>
+        <button class="primary" id="loginSubmit">Entrar</button>
+        <p id="loginMessage" class="login-message"></p>
+      </form>
+    </section>
+
+    <aside class="sidebar">
+      <div class="brand sidebar-brand">
+        <img class="brand-logo sidebar-logo" src="assets/logo-encantare.png" alt="Encantare Festas & Eventos" />
+        <div class="brand-copy">
+          <strong>Encantare</strong>
+          <small>Festas, eventos e momentos especiais</small>
+        </div>
+      </div>
+      <nav class="side-nav" aria-label="Menu principal">
+        <button class="nav active" data-view="home"><span class="nav-icon">⌂</span><span>Início</span></button>
+
+        <section class="nav-group" data-open="true">
+          <button class="nav-group-toggle" type="button" data-nav-group aria-expanded="true">
+            <span><span class="nav-icon">▦</span>Gestão</span>
+            <span class="nav-chevron">⌄</span>
+          </button>
+          <div class="nav-group-panel">
+            <button class="nav" data-view="contracts"><span class="nav-icon">□</span><span>Contratos</span></button>
+            <button class="nav" data-view="calendar"><span class="nav-icon">◷</span><span>Calendário</span></button>
+            <button class="nav" data-view="checkout"><span class="nav-icon">✓</span><span>Checkout</span></button>
+            <button class="nav" data-view="toys"><span class="nav-icon">◇</span><span>Brinquedos</span></button>
+          </div>
+        </section>
+
+        <section class="nav-group" data-open="true">
+          <button class="nav-group-toggle" type="button" data-nav-group aria-expanded="true">
+            <span><span class="nav-icon">$</span>Financeiro</span>
+            <span class="nav-chevron">⌄</span>
+          </button>
+          <div class="nav-group-panel">
+            <button class="nav" data-view="finance"><span class="nav-icon">＋</span><span>Financeiro</span></button>
+            <button class="nav" data-view="fixedCosts"><span class="nav-icon">≡</span><span>Custos Fixos</span></button>
+            <button class="nav" data-view="suppliers"><span class="nav-icon">◫</span><span>Fornecedores</span></button>
+            <button class="nav" data-view="reports"><span class="nav-icon">↗</span><span>Relatórios</span></button>
+          </div>
+        </section>
+
+        <section class="nav-group" data-open="true">
+          <button class="nav-group-toggle" type="button" data-nav-group aria-expanded="true">
+            <span><span class="nav-icon">◈</span>Vendas</span>
+            <span class="nav-chevron">⌄</span>
+          </button>
+          <div class="nav-group-panel">
+            <button class="nav" data-view="budget"><span class="nav-icon">◆</span><span>Orçamento</span></button>
+          </div>
+        </section>
+
+        <section class="nav-group" data-open="true">
+          <button class="nav-group-toggle" type="button" data-nav-group aria-expanded="true">
+            <span><span class="nav-icon">⚙</span>Sistema</span>
+            <span class="nav-chevron">⌄</span>
+          </button>
+          <div class="nav-group-panel">
+            <button class="nav" data-view="settings"><span class="nav-icon">●</span><span>Configurações</span></button>
+          </div>
+        </section>
+      </nav>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Sistema Encantare</p>
+          <h1 id="title">Painel Encantare</h1>
+        </div>
+        <button id="logoutBtn" class="ghost">Sair</button>
+      </header>
+
+      <section id="home" class="view active" data-title="Painel Encantare">
+        <div class="metrics">
+          <article><span>Recebido no mês</span><strong id="dashIncome">R$ 0,00</strong></article>
+          <article><span>A receber</span><strong id="dashReceivable">R$ 0,00</strong></article>
+          <article><span>Custos fixos do mês</span><strong id="dashFixedCosts">R$ 0,00</strong></article>
+          <article><span>Lucro real</span><strong id="dashRealProfit">R$ 0,00</strong></article>
+        </div>
+        <div class="two-cols">
+          <section class="panel">
+            <div class="panel-title">
+              <h2>Próximos eventos</h2>
+              <button class="small primary" data-jump="calendar">Abrir calendário</button>
+            </div>
+            <div id="upcoming" class="list"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-title">
+              <h2>Últimas movimentações</h2>
+              <button class="small primary" data-jump="finance">Registrar</button>
+            </div>
+            <div id="recentFinance" class="list"></div>
+          </section>
+        </div>
+        <section class="panel dashboard-alerts">
+          <div class="panel-title">
+            <div>
+              <p class="eyebrow">Atenção</p>
+              <h2>Pagamentos pendentes</h2>
+            </div>
+            <button class="small primary" data-jump="finance">Ver extrato</button>
+          </div>
+          <div id="paymentAlerts" class="list"></div>
+        </section>
+      </section>
+
+      <section id="contracts" class="view" data-title="Contratos automáticos">
+        <div class="toolbar">
+          <label>
+            Filtrar por cliente
+            <input id="contractFilter" type="search" placeholder="Digite o nome do cliente" />
+          </label>
+          <p class="helper">Ao salvar um contrato, o sistema marca o calendário e cria as entradas financeiras automaticamente.</p>
+          <button id="newContract" class="primary">Novo contrato</button>
+        </div>
+        <div id="contractList" class="cards"></div>
+      </section>
+
+      <section id="calendar" class="view" data-title="Calendário de aluguéis">
+        <div class="toolbar wrap">
+          <div class="monthbar">
+            <button id="prevMonth" class="icon" aria-label="Mês anterior">&#8249;</button>
+            <h2 id="monthLabel"></h2>
+            <button id="nextMonth" class="icon" aria-label="Próximo mês">&#8250;</button>
+          </div>
+          <label>
+            Status
+            <select id="calendarStatusFilter">
+              <option value="all">Todos</option>
+              <option value="available">Disponível</option>
+              <option value="rented">Alugado</option>
+            </select>
+          </label>
+          <label>
+            Pagamento
+            <select id="calendarPaymentFilter">
+              <option value="all">Todos</option>
+              <option value="paid">Pago</option>
+              <option value="partial">Pago parcial</option>
+              <option value="unpaid">Não pago</option>
+            </select>
+          </label>
+          <label>
+            Ir para data
+            <input id="calendarDateFilter" type="date" />
+          </label>
+        </div>
+        <div class="weekdays"><span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span></div>
+        <div id="calendarGrid" class="calendar-grid"></div>
+      </section>
+
+      <section id="checkout" class="view" data-title="Checkout e histórico">
+        <div class="toolbar wrap checkout-toolbar">
+          <div>
+            <p class="eyebrow">Conferência de saída</p>
+            <h2>Checkouts de reservas</h2>
+            <p class="helper">Registre limpeza, itens conferidos, ocorrências e o histórico do cliente após o evento.</p>
+          </div>
+          <button id="newCheckout" class="primary">Novo checkout</button>
+        </div>
+        <div class="checkout-board">
+          <section class="panel checkout-column">
+            <div class="panel-title">
+              <div>
+                <p class="eyebrow">Tarefas</p>
+                <h2>Pendentes de checkout</h2>
+              </div>
+            </div>
+            <div id="checkoutPendingList" class="checkout-list"></div>
+            <div id="checkoutFutureList" class="checkout-list checkout-future-list"></div>
+          </section>
+          <section class="panel checkout-column">
+            <div class="panel-title">
+              <div>
+                <p class="eyebrow">Histórico</p>
+                <h2>Checkouts concluídos</h2>
+              </div>
+            </div>
+            <div id="checkoutHistoryList" class="checkout-list"></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="finance" class="view" data-title="Extrato financeiro">
+        <div class="toolbar wrap">
+          <label>
+            Filtrar por mês
+            <input id="financeMonth" type="month" />
+          </label>
+          <label>
+            Tipo
+            <select id="financeTypeFilter">
+              <option value="all">Todos</option>
+              <option value="income">Entrada</option>
+              <option value="expense">Saída</option>
+            </select>
+          </label>
+          <label>
+            Cliente
+            <input id="financeClientFilter" type="search" placeholder="Nome do cliente" />
+          </label>
+          <label>
+            Status
+            <select id="financeStatusFilter">
+              <option value="all">Todos</option>
+              <option value="paid">Pago</option>
+              <option value="partial">Parcial</option>
+              <option value="pending">Pendente</option>
+            </select>
+          </label>
+          <button id="newFinance" class="primary">Nova movimentação</button>
+        </div>
+        <div class="metrics">
+          <article><span>Total recebido</span><strong id="financeIncome">R$ 0,00</strong></article>
+          <article><span>Total a receber</span><strong id="financeReceivable">R$ 0,00</strong></article>
+          <article><span>Custos fixos pagos</span><strong id="financeFixedPaid">R$ 0,00</strong></article>
+          <article><span>Custos fixos pendentes</span><strong id="financeFixedPending">R$ 0,00</strong></article>
+          <article><span>Saídas variáveis</span><strong id="financeExpense">R$ 0,00</strong></article>
+          <article><span>Lucro real do mês</span><strong id="financeRealProfit">R$ 0,00</strong></article>
+        </div>
+        <section class="panel receivables-panel">
+          <div class="panel-title">
+            <div>
+              <p class="eyebrow">Recebimentos</p>
+              <h2>Valor restante por cliente</h2>
+            </div>
+          </div>
+          <div id="receivableByClient" class="list"></div>
+        </section>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Data</th><th>Tipo</th><th>Cliente</th><th>Origem</th><th>Status</th><th>Descrição</th><th>Valor</th><th>Ações</th></tr></thead>
+            <tbody id="financeRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="fixedCosts" class="view" data-title="Custos fixos">
+        <div class="toolbar wrap">
+          <label>
+            Filtrar por mês
+            <input id="fixedCostMonth" type="month" />
+          </label>
+          <label>
+            Status
+            <select id="fixedCostStatusFilter">
+              <option value="all">Todos</option>
+              <option value="paid">Pago</option>
+              <option value="pending">Pendente</option>
+            </select>
+          </label>
+          <button id="newFixedCost" class="primary">Novo custo fixo</button>
+        </div>
+        <div class="metrics three">
+          <article><span>Total do mês</span><strong id="fixedCostMonthTotal">R$ 0,00</strong></article>
+          <article><span>Pagos</span><strong id="fixedCostMonthPaid">R$ 0,00</strong></article>
+          <article><span>Pendentes</span><strong id="fixedCostMonthPending">R$ 0,00</strong></article>
+        </div>
+        <div id="fixedCostList" class="cards"></div>
+      </section>
+
+      <section id="suppliers" class="view" data-title="Fornecedores">
+        <div class="toolbar">
+          <label>
+            Buscar por nome
+            <input id="supplierSearch" type="search" placeholder="Fornecedor, produto ou serviço" />
+          </label>
+          <button id="newSupplier" class="primary">Novo fornecedor</button>
+        </div>
+        <div id="supplierList" class="cards"></div>
+      </section>
+
+      <section id="toys" class="view" data-title="Brinquedos">
+        <div class="toolbar wrap">
+          <label>
+            Buscar por nome
+            <input id="toySearch" type="search" placeholder="Nome do brinquedo" />
+          </label>
+          <label>
+            Filtrar por status
+            <select id="toyStatusFilter">
+              <option value="all">Todos</option>
+              <option value="Disponível">Disponível</option>
+              <option value="Em manutenção">Em manutenção</option>
+              <option value="Indisponível">Indisponível</option>
+            </select>
+          </label>
+          <button id="newToy" class="primary">Novo brinquedo</button>
+        </div>
+        <div id="toyList" class="cards"></div>
+      </section>
+
+      <section id="budget" class="view" data-title="Orçamento">
+        <div class="budget-layout">
+          <section class="panel budget-card">
+            <div class="budget-section-head">
+              <p class="eyebrow">Evento</p>
+              <h2>Dados do evento</h2>
+            </div>
+            <div class="budget-grid budget-grid-2">
+              <label>
+                Tipo de festa
+                <select id="budgetPartyType">
+                  <option value="Aniversário infantil">Aniversário infantil</option>
+                  <option value="Aniversário adulto">Aniversário adulto</option>
+                  <option value="Casamento">Casamento</option>
+                  <option value="Confraternização">Confraternização</option>
+                  <option value="Formatura">Formatura</option>
+                  <option value="Outro">Outro</option>
+                </select>
+              </label>
+              <label>
+                Uso dos brinquedos
+                <select id="budgetToyUsage">
+                  <option value="Com todos os brinquedos">Com todos os brinquedos</option>
+                  <option value="Sem brinquedos">Sem brinquedos</option>
+                  <option value="Remover alguns brinquedos">Remover alguns brinquedos</option>
+                </select>
+              </label>
+            </div>
+            <div id="budgetToyAdjustments" class="budget-toy-adjustments" hidden></div>
+          </section>
+
+          <section class="panel budget-card">
+            <div class="budget-section-head">
+              <p class="eyebrow">Cliente</p>
+              <h2>Dados do cliente</h2>
+            </div>
+            <div class="budget-grid budget-grid-3">
+              <label>
+                Cliente
+                <input id="budgetClientName" placeholder="Nome do cliente" />
+              </label>
+              <label>
+                Telefone
+                <input id="budgetClientPhone" placeholder="(00) 00000-0000" />
+              </label>
+              <label>
+                Data do evento
+                <input id="budgetEventDate" type="date" />
+              </label>
+            </div>
+          </section>
+
+          <section class="panel budget-card">
+            <div class="budget-section-head">
+              <p class="eyebrow">Produtos</p>
+              <h2>Adicionar item</h2>
+            </div>
+            <div class="budget-grid budget-grid-product">
+              <label>
+                Produto cadastrado
+                <select id="budgetProductSelect"></select>
+              </label>
+              <label>
+                Quantidade
+                <input id="budgetQuantity" type="number" min="0.01" step="0.01" value="1" />
+              </label>
+              <div class="budget-action-slot">
+                <button id="addBudgetItem" class="primary budget-add-btn">Adicionar item</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel budget-card">
+            <div class="budget-section-head">
+              <p class="eyebrow">Comercial</p>
+              <h2>Ajustes comerciais</h2>
+            </div>
+            <div class="budget-grid budget-grid-3">
+              <label>
+                Aplicar desconto geral em %
+                <input id="budgetGlobalDiscountPercent" type="number" min="0" step="0.01" placeholder="0" />
+              </label>
+              <label>
+                Aplicar desconto geral em R$
+                <input id="budgetGlobalDiscountValue" type="number" min="0" step="0.01" placeholder="0,00" />
+              </label>
+              <label>
+                Aplicar margem geral %
+                <input id="budgetGlobalMarginPercent" type="number" min="0" step="0.01" placeholder="0" />
+              </label>
+            </div>
+            <div class="budget-primary-actions">
+              <button id="simulateBudgetDiscount" type="button" class="ghost">Simular desconto</button>
+              <button id="applyBudgetDiscount" type="button" class="ghost">Aplicar desconto</button>
+              <button id="recalculateBudget" type="button" class="primary">Recalcular orçamento</button>
+            </div>
+          </section>
+
+          <section class="panel budget-card">
+            <div class="budget-section-head">
+              <p class="eyebrow">Observações</p>
+              <h2>Detalhes do orçamento</h2>
+            </div>
+            <label class="budget-notes">
+              Observações
+              <textarea id="budgetNotes" rows="4" placeholder="Observações do orçamento"></textarea>
+            </label>
+          </section>
+
+          <section class="panel budget-card">
+            <div class="budget-section-head">
+              <p class="eyebrow">Itens</p>
+              <h2>Visão interna do orçamento</h2>
+            </div>
+            <div class="table-wrap budget-table-wrap">
+              <table>
+                <thead><tr><th>Produto</th><th>Quantidade</th><th>Custo unit.</th><th>Venda unit.</th><th>Margem %</th><th>Desc. R$</th><th>Desc. %</th><th>Total item</th><th>Lucro</th><th>Ações</th></tr></thead>
+                <tbody id="budgetItems"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="panel budget-card budget-summary-card">
+            <div class="budget-section-head">
+              <p class="eyebrow">Resumo</p>
+              <h2>Total e ações</h2>
+            </div>
+            <div id="budgetInternalAlerts" class="budget-alerts"></div>
+            <div id="budgetCommercialSummary" class="budget-commercial-summary"></div>
+            <div class="budget-total-bar">
+              <div>
+                <span>Total final para o cliente</span>
+                <strong id="budgetGrandTotal">R$ 0,00</strong>
+              </div>
+            </div>
+            <div id="budgetToySummary" class="budget-toy-summary" hidden></div>
+            <div class="budget-primary-actions">
+              <button id="saveBudget" class="primary budget-save-btn">Salvar orçamento</button>
+              <button id="generateBudgetWhatsApp" class="ghost">Enviar WhatsApp</button>
+              <button id="exportBudgetPdf" class="ghost">Exportar PDF</button>
+            </div>
+          </section>
+
+          <section class="panel budget-card budget-saved-panel">
+            <div class="budget-section-head">
+              <p class="eyebrow">Histórico</p>
+              <h2>Orçamentos salvos</h2>
+            </div>
+            <div id="savedBudgetsList" class="list"></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="reports" class="view" data-title="Relatório mensal">
+        <div class="toolbar">
+          <label>
+            Mês do relatório
+            <input id="reportMonth" type="month" />
+          </label>
+          <button id="copyReport" class="ghost">Copiar relatório</button>
+        </div>
+        <div class="metrics">
+          <article><span>Total de entradas</span><strong id="reportIncome">R$ 0,00</strong></article>
+          <article><span>Total de saídas</span><strong id="reportExpense">R$ 0,00</strong></article>
+          <article><span>Custos fixos pagos</span><strong id="reportFixedPaid">R$ 0,00</strong></article>
+          <article><span>Custos fixos pendentes</span><strong id="reportFixedPending">R$ 0,00</strong></article>
+          <article><span>Lucro real</span><strong id="reportProfit">R$ 0,00</strong></article>
+          <article><span>Número de eventos</span><strong id="reportEvents">0</strong></article>
+        </div>
+        <section class="panel">
+          <div class="panel-title">
+            <div>
+              <p class="eyebrow">Resumo</p>
+              <h2>Detalhamento do mês</h2>
+            </div>
+          </div>
+          <div id="reportDetails" class="list"></div>
+        </section>
+      </section>
+
+      <section id="settings" class="view" data-title="Configurações">
+        <section class="panel">
+          <div class="panel-title">
+            <div>
+              <p class="eyebrow">Backup</p>
+              <h2>Exportar e restaurar dados</h2>
+            </div>
+          </div>
+          <p class="helper">Use estas opções para guardar uma cópia completa do sistema, gerar relatórios em PDF e restaurar um backup validado.</p>
+          <div class="actions">
+            <button id="exportReportPdf" class="primary">Exportar relatório em PDF</button>
+            <button id="exportBackup" class="ghost">Backup completo (JSON)</button>
+            <button id="importBackup" class="ghost">Importar backup JSON</button>
+            <input id="backupFile" type="file" accept="application/json,.json" hidden />
+          </div>
+          <p class="helper">Backup completo do sistema para restauração.</p>
+        </section>
+        <section class="panel">
+          <div class="panel-title">
+            <div>
+              <p class="eyebrow">Relatórios</p>
+              <h2>Exportações rápidas</h2>
+            </div>
+          </div>
+          <p class="helper">Gere um PDF somente com os orçamentos para compartilhar ou arquivar.</p>
+          <div class="actions">
+            <button id="exportBudgetsPdf" class="ghost">Exportar orçamentos em PDF</button>
+          </div>
+        </section>
+        <section class="panel danger-zone">
+          <div class="panel-title">
+            <div>
+              <p class="eyebrow">Segurança</p>
+              <h2>Backup automático e exclusão</h2>
+            </div>
+          </div>
+          <label class="toggle-row">
+            <span>
+              <strong>Ativar backup automático</strong>
+              <small>Salva uma cópia local sempre que houver alterações importantes no sistema.</small>
+            </span>
+            <input id="autoBackupToggle" type="checkbox" />
+          </label>
+          <p class="helper">Esta ação remove contratos, calendário, financeiro e assinatura salva deste navegador. Ela é permanente e não pode ser desfeita.</p>
+          <button id="openClearDataDialog" class="danger solid-danger">Excluir todos os dados permanentemente</button>
+        </section>
+      </section>
+    </main>
+
+    <dialog id="contractDialog">
+      <form id="contractForm" class="modal">
+        <div class="modal-head">
+          <h2 id="contractModalTitle">Novo contrato automático</h2>
+          <button type="button" class="icon" data-close>&times;</button>
+        </div>
+        <p class="helper">Preencha os dados, assine no quadro e confira a prévia. O contrato salvo poderá ser visualizado e impresso depois.</p>
+        <input id="contractId" type="hidden" />
+
+        <h3>Dados do locador</h3>
+        <label>Nome ou empresa<input id="landlordName" required placeholder="SEU NOME OU EMPRESA" /></label>
+        <div class="form-grid">
+          <label>CPF/CNPJ<input id="landlordDocument" required placeholder="SEU DOCUMENTO" /></label>
+          <label>Endereço<input id="landlordAddress" required placeholder="SEU ENDEREÇO" /></label>
+        </div>
+
+        <h3>Dados do locatário</h3>
+        <label>Nome do cliente<input id="clientName" required placeholder="Nome do cliente" /></label>
+        <div class="form-grid">
+          <label>CPF<input id="clientCpf" required placeholder="000.000.000-00" /></label>
+          <label>Telefone<input id="clientPhone" required placeholder="(00) 00000-0000" /></label>
+        </div>
+
+        <h3>Evento e pagamento</h3>
+        <div class="form-grid">
+          <label>Data início<input id="startDate" type="date" required /></label>
+          <label>Data fim<input id="endDate" type="date" required /></label>
+        </div>
+        <div class="form-grid">
+          <label>Valor total<input id="totalValue" type="number" min="0" step="0.01" required /></label>
+          <label>Valor do sinal<input id="depositValue" type="number" min="0" step="0.01" required /></label>
+        </div>
+
+        <section class="signature-box landlord-signature-box">
+          <div class="panel-title">
+            <div>
+              <p class="eyebrow">Assinatura salva</p>
+              <h2>Assinatura do locador</h2>
+            </div>
+            <div class="actions">
+              <button id="editLandlordSignature" type="button" class="small ghost">Salvar / alterar</button>
+              <button id="deleteLandlordSignature" type="button" class="small danger ghost">Apagar</button>
+            </div>
+          </div>
+          <p class="helper">Desenhe uma vez e ela será usada automaticamente nos novos contratos.</p>
+          <div id="landlordSignaturePreview" class="signature-preview empty-signature">Nenhuma assinatura salva</div>
+        </section>
+
+        <section class="signature-box">
+          <div class="panel-title">
+            <div>
+              <p class="eyebrow">Assinatura digital</p>
+              <h2>Assinatura do locatário</h2>
+            </div>
+            <button id="clearSignature" type="button" class="small ghost">Limpar</button>
+          </div>
+          <p class="helper">Use o mouse no computador ou o dedo no celular.</p>
+          <canvas id="signatureCanvas"></canvas>
+        </section>
+
+        <section class="preview-box">
+          <div class="panel-title">
+            <div>
+              <p class="eyebrow">Prévia automática</p>
+              <h2>Contrato gerado</h2>
+            </div>
+          </div>
+          <div id="liveContractPreview"></div>
+        </section>
+
+        <menu>
+          <button type="button" class="ghost" data-close>Cancelar</button>
+          <button class="primary">Salvar contrato</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <dialog id="previewDialog">
+      <div class="modal">
+        <div class="modal-head">
+          <h2>Visualizar contrato</h2>
+          <button type="button" class="icon" data-close>&times;</button>
+        </div>
+        <div id="savedContractPreview"></div>
+        <menu>
+          <button id="sendWhatsAppContract" type="button" class="primary">Enviar por WhatsApp</button>
+          <button id="copyContractSummary" type="button" class="ghost">Copiar resumo</button>
+          <button id="copyFullContract" type="button" class="ghost">Copiar contrato</button>
+          <button id="printContract" type="button" class="ghost">Imprimir / exportar PDF</button>
+          <button type="button" class="primary" data-close>Fechar</button>
+        </menu>
+      </div>
+    </dialog>
+
+    <dialog id="landlordSignatureDialog">
+      <div class="modal">
+        <div class="modal-head">
+          <h2>Salvar assinatura do locador</h2>
+          <button type="button" class="icon" data-close>&times;</button>
+        </div>
+        <p class="helper">Desenhe sua assinatura abaixo usando mouse ou dedo. Ela ficará salva neste navegador.</p>
+        <canvas id="landlordSignatureCanvas"></canvas>
+        <menu>
+          <button id="clearLandlordSignature" type="button" class="ghost">Limpar</button>
+          <button id="saveLandlordSignature" type="button" class="primary">Salvar minha assinatura</button>
+        </menu>
+      </div>
+    </dialog>
+
+    <dialog id="calendarDialog">
+      <form id="calendarForm" class="modal">
+        <div class="modal-head">
+          <h2 id="calendarTitle">Editar dia</h2>
+          <button type="button" class="icon" data-close>&times;</button>
+        </div>
+        <input id="calendarDate" type="hidden" />
+        <div class="form-grid">
+          <label>Status<select id="calendarStatus"><option value="available">Disponível</option><option value="rented">Alugado</option></select></label>
+          <label>Pagamento<select id="calendarPayment"><option value="paid">Pago</option><option value="partial">Pago parcial</option><option value="unpaid">Não pago</option></select></label>
+        </div>
+        <label>Cliente<input id="calendarClient" /></label>
+        <div class="form-grid">
+          <label>Valor do sinal<input id="calendarDepositValue" type="number" min="0" step="0.01" placeholder="0,00" /></label>
+          <label>Valor total<input id="calendarTotalValue" type="number" min="0" step="0.01" placeholder="0,00" /></label>
+        </div>
+        <label>Informações<textarea id="calendarNotes" rows="4"></textarea></label>
+        <menu class="spread">
+          <button id="deleteCalendar" type="button" class="danger ghost">Excluir</button>
+          <span></span>
+          <button id="calendarContractBtn" type="button" class="ghost">Ver contrato</button>
+          <button type="button" class="ghost" data-close>Cancelar</button>
+          <button class="primary">Salvar dia</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <dialog id="financeDialog">
+      <form id="financeForm" class="modal">
+        <div class="modal-head">
+          <h2 id="financeTitle">Nova movimentação</h2>
+          <button type="button" class="icon" data-close>&times;</button>
+        </div>
+        <input id="financeId" type="hidden" />
+        <div class="form-grid">
+          <label>Data<input id="financeDate" type="date" required /></label>
+          <label>Tipo<select id="financeType"><option value="income">Entrada</option><option value="expense">Saída</option></select></label>
+        </div>
+        <label>Descrição<input id="financeDescription" required /></label>
+        <label>Cliente opcional<input id="financeClient" placeholder="Nome do cliente, se houver" /></label>
+        <label>Valor<input id="financeValue" type="number" min="0" step="0.01" required /></label>
+        <menu>
+          <button type="button" class="ghost" data-close>Cancelar</button>
+          <button class="primary">Salvar movimentação</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <dialog id="checkoutDialog">
+      <form id="checkoutForm" class="modal checkout-modal">
+        <div class="modal-head">
+          <h2 id="checkoutTitle">Novo checkout</h2>
+          <button type="button" class="icon" data-close>&times;</button>
+        </div>
+        <input id="checkoutId" type="hidden" />
+        <section class="checkout-section">
+          <div class="budget-section-head">
+            <p class="eyebrow">Reserva</p>
+            <h2>Selecionar reserva/cliente</h2>
+          </div>
+          <label>Reserva vinculada<select id="checkoutReservation"></select></label>
+          <div id="checkoutReservationSummary" class="checkout-reservation-summary"></div>
+          <div id="checkoutClientHistory" class="checkout-client-history"></div>
+        </section>
+        <section class="checkout-section">
+          <div class="budget-section-head">
+            <p class="eyebrow">Checklist</p>
+            <h2>Conferência de saída</h2>
+          </div>
+          <div id="checkoutChecklist" class="checkout-checklist"></div>
+        </section>
+        <section class="checkout-section">
+          <div class="budget-section-head">
+            <p class="eyebrow">Ocorrências</p>
+            <h2>Danos, itens faltantes ou cobranças</h2>
+          </div>
+          <div class="form-grid">
+            <label>Tipo da ocorrência<input id="occurrenceType" placeholder="Ex.: item danificado, limpeza extra" /></label>
+            <label>Valor estimado/prejuízo<input id="occurrenceValue" type="number" min="0" step="0.01" placeholder="0,00" /></label>
+          </div>
+          <label>Descrição<textarea id="occurrenceDescription" rows="3" placeholder="Descreva a ocorrência de forma objetiva"></textarea></label>
+          <div class="form-grid">
+            <label>
+              Status
+              <select id="occurrenceStatus">
+                <option value="Aberta">Aberta</option>
+                <option value="Resolvida">Resolvida</option>
+                <option value="Cobrar cliente">Cobrar cliente</option>
+                <option value="Sem cobrança">Sem cobrança</option>
+              </select>
+            </label>
+            <div class="checkout-action-slot">
+              <button id="addOccurrence" type="button" class="ghost">Registrar ocorrência</button>
+            </div>
+          </div>
+          <p class="helper">Fotos/anexos: estrutura preparada para registro futuro. No momento, descreva os anexos nas observações.</p>
+          <div id="occurrenceList" class="checkout-occurrences"></div>
+        </section>
+        <section class="checkout-section">
+          <div class="budget-section-head">
+            <p class="eyebrow">Finalização</p>
+            <h2>Resumo interno</h2>
+          </div>
+          <div class="form-grid">
+            <label>
+              Status geral
+              <select id="checkoutStatus">
+                <option value="draft">Rascunho</option>
+                <option value="attention">Atenção</option>
+                <option value="problem">Problema</option>
+                <option value="finished">Finalizado</option>
+              </select>
+            </label>
+            <label>Responsável<input id="checkoutResponsible" placeholder="Quem realizou a conferência" /></label>
+          </div>
+          <label>Observações gerais<textarea id="checkoutNotes" rows="4" placeholder="Observações finais do checkout"></textarea></label>
+        </section>
+        <menu class="checkout-menu">
+          <button id="deleteCheckout" type="button" class="danger ghost">Excluir checkout</button>
+          <span></span>
+          <button id="copyCheckoutWhatsApp" type="button" class="ghost">Copiar mensagem para WhatsApp</button>
+          <button id="printCheckoutSummary" type="button" class="ghost">Gerar resumo</button>
+          <button id="reopenCheckout" type="button" class="ghost">Reabrir checkout</button>
+          <button id="saveCheckoutDraft" type="button" class="ghost">Salvar rascunho</button>
+          <button id="finishCheckout" type="button" class="primary">Finalizar checkout</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <dialog id="fixedCostDialog">
+      <form id="fixedCostForm" class="modal">
+        <div class="modal-head">
+          <h2 id="fixedCostTitle">Novo custo fixo</h2>
+          <button type="button" class="icon" data-close>&times;</button>
+        </div>
+        <input id="fixedCostId" type="hidden" />
+        <label>Nome do custo<input id="fixedCostName" required /></label>
+        <div class="form-grid">
+          <label>
+            Categoria
+            <select id="fixedCostCategory">
+              <option value="aluguel">Aluguel</option>
+              <option value="energia">Energia</option>
+              <option value="água">Água</option>
+              <option value="internet">Internet</option>
+              <option value="funcionário">Funcionário</option>
+              <option value="manutenção">Manutenção</option>
+              <option value="limpeza">Limpeza</option>
+              <option value="imposto">Imposto</option>
+              <option value="outro">Outro</option>
+            </select>
+          </label>
+          <label>Valor<input id="fixedCostValue" type="number" min="0" step="0.01" required /></label>
+        </div>
+        <div class="form-grid">
+          <label>Dia de vencimento<input id="fixedCostDueDay" type="number" min="1" max="31" required /></label>
+          <label>
+            Recorrência
+            <select id="fixedCostRecurrence">
+              <option value="monthly">Mensal</option>
+              <option value="weekly">Semanal</option>
+              <option value="annual">Anual</option>
+              <option value="single">Único</option>
+            </select>
+          </label>
+        </div>
+        <div class="form-grid">
+          <label>
+            Status
+            <select id="fixedCostStatus">
+              <option value="paid">Pago</option>
+              <option value="pending">Pendente</option>
+            </select>
+          </label>
+          <label>Observações<textarea id="fixedCostNotes" rows="3" placeholder="Observações do custo"></textarea></label>
+        </div>
+        <menu>
+          <button type="button" class="ghost" data-close>Cancelar</button>
+          <button class="primary">Salvar custo fixo</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <dialog id="supplierDialog">
+      <form id="supplierForm" class="modal">
+        <div class="modal-head">
+          <h2 id="supplierTitle">Novo fornecedor</h2>
+          <button type="button" class="icon" data-close>&times;</button>
+        </div>
+        <input id="supplierId" type="hidden" />
+        <div class="form-grid">
+          <label>Nome do fornecedor<input id="supplierName" required /></label>
+          <label>Telefone<input id="supplierPhone" placeholder="(00) 00000-0000" /></label>
+        </div>
+        <div class="form-grid">
+          <label>Produto/Serviço<input id="supplierProduct" required /></label>
+          <label>
+            Categoria
+            <select id="supplierCategory">
+              <option value="alimentação">Alimentação</option>
+              <option value="bebida">Bebida</option>
+              <option value="decoração">Decoração</option>
+              <option value="serviço">Serviço</option>
+              <option value="salão">Salão</option>
+            </select>
+          </label>
+        </div>
+        <div class="form-grid">
+          <label>
+            Unidade
+            <select id="supplierUnit">
+              <option value="cento">Cento</option>
+              <option value="kg">Kg</option>
+              <option value="unidade">Unidade</option>
+              <option value="litro">Litro</option>
+              <option value="diária">Diária</option>
+            </select>
+          </label>
+          <label>Custo unitário<input id="supplierCost" type="number" min="0" step="0.01" required /></label>
+        </div>
+        <div class="form-grid">
+          <label>Margem de lucro (%)<input id="supplierMargin" type="number" min="0" step="0.01" required /></label>
+          <label>Preço final<input id="supplierFinalPrice" type="text" readonly /></label>
+        </div>
+        <menu>
+          <button type="button" class="ghost" data-close>Cancelar</button>
+          <button class="primary">Salvar fornecedor</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <dialog id="toyDialog">
+      <form id="toyForm" class="modal">
+        <div class="modal-head">
+          <h2 id="toyTitle">Novo brinquedo</h2>
+          <button type="button" class="icon" data-close>&times;</button>
+        </div>
+        <input id="toyId" type="hidden" />
+        <div class="form-grid">
+          <label>Nome do brinquedo<input id="toyName" required /></label>
+          <label>
+            Status
+            <select id="toyStatus">
+              <option value="Disponível">Disponível</option>
+              <option value="Em manutenção">Em manutenção</option>
+              <option value="Indisponível">Indisponível</option>
+            </select>
+          </label>
+        </div>
+        <label>Descrição opcional<textarea id="toyDescription" rows="3" placeholder="Descrição do brinquedo"></textarea></label>
+        <div class="form-grid">
+          <label>Valor padrão de ajuste/remanejamento<input id="toyDefaultAdjustment" type="number" min="0" step="0.01" placeholder="0,00" /></label>
+          <label>Observações<textarea id="toyNotes" rows="3" placeholder="Observações internas"></textarea></label>
+        </div>
+        <menu>
+          <button type="button" class="ghost" data-close>Cancelar</button>
+          <button class="primary">Salvar brinquedo</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <dialog id="financeDetailDialog">
+      <div class="modal">
+        <div class="modal-head">
+          <h2>Detalhes da movimentação</h2>
+          <button type="button" class="icon" data-close>&times;</button>
+        </div>
+        <div id="financeDetailContent"></div>
+        <menu>
+          <button id="registerPartialPayment" type="button" class="primary">Registrar pagamento</button>
+          <button id="financeDetailOriginBtn" type="button" class="ghost">Ver origem</button>
+          <button type="button" class="primary" data-close>Fechar</button>
+        </menu>
+      </div>
+    </dialog>
+
+    <dialog id="budgetWhatsAppDialog">
+      <div class="modal">
+        <div class="modal-head">
+          <h2>Mensagem para WhatsApp</h2>
+          <button type="button" class="icon" data-close>&times;</button>
+        </div>
+        <p class="helper">Revise e edite a mensagem antes de enviar para o cliente.</p>
+        <label>
+          Mensagem
+          <textarea id="budgetWhatsAppMessage" rows="12" placeholder="Mensagem do orçamento"></textarea>
+        </label>
+        <menu>
+          <button id="copyBudgetWhatsAppMessage" type="button" class="ghost">Copiar mensagem</button>
+          <button id="sendBudgetWhatsAppMessage" type="button" class="primary">Abrir WhatsApp</button>
+        </menu>
+      </div>
+    </dialog>
+
+    <dialog id="budgetPreviewDialog">
+      <div class="modal">
+        <div class="modal-head">
+          <h2>Visualizar orçamento</h2>
+          <button type="button" class="icon" data-close>&times;</button>
+        </div>
+        <div id="budgetPreviewContent"></div>
+        <menu>
+          <button id="previewBudgetWhatsApp" type="button" class="ghost">Enviar WhatsApp</button>
+          <button id="previewBudgetPdf" type="button" class="ghost">Exportar PDF</button>
+          <button type="button" class="primary" data-close>Fechar</button>
+        </menu>
+      </div>
+    </dialog>
+
+    <dialog id="budgetApprovalDialog">
+      <form id="budgetApprovalForm" class="modal">
+        <div class="modal-head">
+          <h2>Aprovar orçamento</h2>
+          <button type="button" class="icon" data-close>&times;</button>
+        </div>
+        <div class="warning-box">
+          <strong>Deseja aprovar este orçamento e gerar automaticamente o evento, financeiro e histórico do cliente?</strong>
+        </div>
+        <input id="approvalBudgetId" type="hidden" />
+        <div class="form-grid">
+          <label>Valor de entrada recebido<input id="approvalEntryAmount" type="number" min="0" step="0.01" placeholder="0,00" /></label>
+          <label>Forma de pagamento<input id="approvalPaymentMethod" placeholder="Pix, dinheiro, cartão..." /></label>
+        </div>
+        <label>Observações do pagamento<textarea id="approvalPaymentNotes" rows="3" placeholder="Observações do pagamento"></textarea></label>
+        <menu>
+          <button type="button" class="ghost" data-close>Cancelar</button>
+          <button class="primary">Confirmar aprovação</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <dialog id="clearDataDialog">
+      <div class="modal">
+        <div class="modal-head">
+          <h2>Excluir todos os dados</h2>
+          <button type="button" class="icon" data-close>&times;</button>
+        </div>
+        <div class="warning-box">
+          <strong>Tem certeza que deseja apagar TODOS os dados? Essa ação não pode ser desfeita.</strong>
+          <p>Para confirmar, digite exatamente <strong>EXCLUIR</strong> no campo abaixo.</p>
+        </div>
+        <label>
+          Confirmação obrigatória
+          <input id="clearDataConfirmText" placeholder="Digite EXCLUIR" autocomplete="off" />
+        </label>
+        <menu>
+          <button type="button" class="ghost" data-close>Cancelar</button>
+          <button id="confirmClearAll" type="button" class="danger solid-danger" disabled>Excluir todos os dados permanentemente</button>
+        </menu>
+      </div>
+    </dialog>
+
+    <div id="toast" class="toast"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
+
+
